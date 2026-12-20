@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>WinterShield · Relief operations</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/leaflet.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/field.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap top">
+        <div class="logo">
+          <svg width="39" height="43" viewBox="0 0 40 44" aria-hidden="true">
+            <path fill="#2359ec" d="M20 1L38 8V21Q37 34 20 43Q3 34 2 21V8Z" />
+            <g
+              stroke="white"
+              stroke-width="2"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                id="arm"
+                d="M20 8V32M16.5 11L20 14.5L23.5 11M16.5 29L20 25.5L23.5 29"
+              />
+              <use href="#arm" transform="rotate(60 20 20)" />
+              <use href="#arm" transform="rotate(-60 20 20)" />
+            </g></svg
+          >WinterShield
+        </div>
+        <nav id="nav"></nav>
+        <div class="spacer"></div>
+        <span class="sim"><i></i> Simulation</span>
+        <a href="/" style="color:#2259e8;font-weight:600">Portals</a>
+      </div>
+    </header>
+    <main class="wrap" id="app">Loading drill…</main>
+    <dialog id="modal"></dialog>
+    <div id="toast" role="status"></div>
+    <script src="/leaflet.js"></script>
+    <script src="/field.js"></script>
+    <script src="/map.js"></script>
+    <script src="/ui.js"></script>
+  </body>
+</html>

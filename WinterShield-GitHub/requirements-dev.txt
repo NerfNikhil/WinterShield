@@ -1,0 +1,4 @@
+playwright==1.62.0
+moto[dynamodb]==5.2.7
+boto3==1.45.3
+aws-sam-translator==1.118.0

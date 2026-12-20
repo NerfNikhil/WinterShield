@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>WinterShield · Delhi relief network</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/leaflet.css" />
+    <link rel="stylesheet" href="/portal.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap mast">
+        <a href="/" class="brand"
+          ><svg width="35" height="39" viewBox="0 0 40 44" aria-hidden="true">
+            <path fill="#215af0" d="M20 1L38 8V21Q37 34 20 43Q3 34 2 21V8Z" />
+            <g
+              stroke="white"
+              stroke-width="2"
+              fill="none"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                id="a"
+                d="M20 8V32M16.5 11L20 14.5L23.5 11M16.5 29L20 25.5L23.5 29"
+              />
+              <use href="#a" transform="rotate(60 20 20)" />
+              <use href="#a" transform="rotate(-60 20 20)" />
+            </g></svg
+          >WinterShield</a
+        >
+        <span class="divider"></span
+        ><span class="eyebrow label">Delhi relief network</span>
+        <div class="grow"></div>
+        <a href="/simulation" class="simlink">❄ &nbsp;Crisis simulator</a>
+        <div id="profile"></div>
+      </div>
+    </header>
+    <main class="wrap" id="screen">
+      <div class="load">Opening WinterShield…</div>
+    </main>
+    <dialog id="box"></dialog>
+    <div role="status" id="toast"></div>
+    <script src="/leaflet.js"></script>
+    <script src="/portal.js"></script>
+  </body>
+</html>

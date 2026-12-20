@@ -1,0 +1,28 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Resources:
+  Coordinator:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ./build/
+      Handler: app.handler
+      Runtime: python3.12
+      MemorySize: 512
+      Timeout: 30
+      Environment:
+        Variables:
+          STATE_TABLE: WinterShield
+          DRILL_LOCAL_ENDPOINT: http://wintershield-db:8000
+          BEDROCK_MODEL: ''
+          DEMO_KEY: ''
+      Events:
+        Home:
+          Type: HttpApi
+          Properties:
+            Path: /
+            Method: GET
+        Proxy:
+          Type: HttpApi
+          Properties:
+            Path: /{proxy+}
+            Method: ANY

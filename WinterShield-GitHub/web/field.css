@@ -1,0 +1,282 @@
+.watch,
+.workHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.watch {
+  background: #e8effb;
+  color: #234574;
+  border: 1px solid #d6e3f5;
+  border-radius: 12px;
+  padding: 6px 14px;
+  margin: 0 0 16px;
+  font-size: 13px;
+}
+.watch .sys {
+  border-left: 1px solid #bfcee4;
+  padding-left: 12px;
+  font-size: 12px;
+}
+.pulse {
+  display: inline-block;
+  height: 8px;
+  width: 8px;
+  border-radius: 50%;
+  background: #25816e;
+  box-shadow: 0 0 0 4px #cae8e0;
+}
+.strip {
+  padding: 6px 10px;
+  background: #ffffffb8;
+  border-color: #d6e3f5;
+  font-size: 12px;
+}
+.strip svg {
+  width: 15px;
+}
+.workHead {
+  padding: 22px;
+  gap: 32px;
+}
+.workHead progress {
+  margin: 14px 0 6px;
+  accent-color: var(--green);
+}
+.workHead .row {
+  flex-wrap: wrap;
+}
+.jobs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+  gap: 16px;
+}
+.job {
+  display: flex;
+  flex-direction: column;
+  padding: 21px;
+  gap: 10px;
+}
+.job .row > b:first-child,
+.jobActions {
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  color: #5c7090;
+}
+.job h2 {
+  font-size: 22px;
+}
+.jobActions {
+  margin-top: auto;
+  padding-top: 8px;
+  min-height: 51px;
+  letter-spacing: 0;
+}
+.jobActions button {
+  padding: 8px 12px;
+}
+.mine {
+  border-color: #5d8aef;
+  box-shadow: 0 0 0 2px #d9e6ff;
+}
+.emptyBoard {
+  text-align: center;
+  padding: 65px 16px;
+}
+.emptyBoard .square {
+  margin: 0 auto 18px;
+}
+.emptyBoard p {
+  margin: 10px 0 20px;
+}
+.trip {
+  margin-top: 14px;
+  background:
+    radial-gradient(#c1cfdf 1px, transparent 1px) 0 0 / 16px 16px,
+    #edf4fd;
+  border-radius: 12px;
+  width: 100%;
+  height: 140px;
+}
+dialog.wide {
+  width: min(700px, 96%);
+}
+#street {
+  height: clamp(230px, 42vh, 470px);
+  isolation: isolate;
+  margin: 15px 0;
+  border-radius: 12px;
+  background: #e2eaf4;
+}
+.tileWarning {
+  position: absolute;
+  left: 8px;
+  bottom: 25px;
+  padding: 3px 8px;
+  background: white;
+  border-radius: 6px;
+  z-index: 600;
+}
+.sky {
+  padding: 25px;
+  background: linear-gradient(118deg, #102951, #275bd4);
+  color: white;
+  border-radius: 16px;
+}
+.sky small {
+  color: #b7d4ff;
+  letter-spacing: 1.3px;
+}
+.wxValue {
+  font-weight: 700;
+  font-size: 48px;
+  letter-spacing: -2px;
+}
+.wxHours,
+.projection {
+  display: flex;
+  gap: 5px;
+  margin: 16px 0;
+}
+.wxHours > div,
+.projection > div {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+.wxHours > div {
+  background: #f0f5fe;
+  padding: 12px 0;
+  border-radius: 9px;
+}
+.wxHours b {
+  display: block;
+  margin-top: 6px;
+}
+.projection {
+  align-items: end;
+}
+.bar {
+  background: #ffa74d;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: 5px;
+  margin: 5px auto;
+  width: 72%;
+}
+.bar i {
+  width: 100%;
+  background: #2862ed;
+}
+#modal a {
+  color: #2259e8;
+}
+.mapcard .maphead {
+  gap: 6px;
+}
+#nav {
+  gap: 16px;
+  margin-left: 2vw;
+}
+@media (max-width: 1050px) {
+  #nav {
+    margin-left: 0;
+    gap: 8px;
+  }
+  #nav button {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .top {
+    gap: 10px;
+  }
+}
+@media (max-width: 950px) {
+  .avatar {
+    display: none;
+  }
+  .watch {
+    gap: 7px;
+  }
+}
+@media (max-width: 720px) {
+  .watch,
+  .workHead {
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 10px;
+  }
+  .watch .row {
+    width: 100%;
+    padding: 3px 6px;
+  }
+  .watch .spacer {
+    display: none;
+  }
+  .watch button {
+    flex: 1;
+  }
+  .workHead .spacer,
+  .workHead label {
+    min-width: 100%;
+  }
+  #nav button {
+    font-size: 12px;
+    padding-inline: 1px;
+  }
+  #nav svg {
+    display: none;
+  }
+  .wxHours small,
+  .wxHours b {
+    font-size: 11px;
+  }
+}
+@media (max-width: 550px) {
+  .maphead .textbtn svg,
+  .maphead .sep {
+    display: none;
+  }
+  .maphead .textbtn {
+    font-size: 11px;
+    padding: 4px;
+  }
+  .maphead h2 {
+    font-size: 14px;
+  }
+  #report .row button {
+    font-size: 12px;
+    padding-inline: 7px;
+  }
+  #report .row {
+    gap: 4px;
+  }
+  .watch .strip {
+    padding-inline: 4px;
+    font-size: 11px;
+  }
+}
+@media (max-width: 375px) {
+  #nav {
+    gap: 2px;
+  }
+  #nav button {
+    font-size: 11px;
+  }
+  .maphead .spacer {
+    display: none;
+  }
+  .maphead {
+    justify-content: space-between;
+  }
+}
+@media (min-width: 881px) and (max-height: 850px) {
+  .watch {
+    margin-bottom: 10px;
+    padding-block: 3px;
+  }
+  .hero {
+    margin: 12px 0;
+  }
+}

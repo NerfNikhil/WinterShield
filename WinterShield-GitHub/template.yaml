@@ -1,0 +1,65 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: WinterShield shared fictional drill
+Parameters:
+  DemoKey:
+    Type: String
+    NoEcho: true
+    MinLength: 24
+    AllowedPattern: '[a-zA-Z0-9_-]+'
+  BedrockModel:
+    Type: String
+    Default: ''
+    Description: Optional regional vision model ID for Converse
+    AllowedPattern: '[a-zA-Z0-9.:-]*'
+Conditions:
+  EnableAI: !Not [!Equals [!Ref BedrockModel, '']]
+Resources:
+  Drill:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: id
+          KeyType: HASH
+  Gateway:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 15
+        ThrottlingRateLimit: 6
+  Coordinator:
+    Type: AWS::Serverless::Function
+    Properties:
+      CodeUri: ./build/
+      Handler: app.handler
+      Runtime: python3.12
+      MemorySize: 512
+      Timeout: 27
+      Environment:
+        Variables:
+          DEMO_KEY: !Ref DemoKey
+          STATE_TABLE: !Ref Drill
+          BEDROCK_MODEL: !Ref BedrockModel
+      Policies:
+        - Statement:
+            - Effect: Allow
+              Action: ['dynamodb:GetItem', 'dynamodb:PutItem']
+              Resource: !GetAtt Drill.Arn
+            - !If
+              - EnableAI
+              - Effect: Allow
+                Action: bedrock:InvokeModel
+                Resource: !Sub 'arn:${AWS::Partition}:bedrock:${AWS::Region}::foundation-model/${BedrockModel}'
+              - !Ref AWS::NoValue
+      Events:
+        Web:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref Gateway
+Outputs:
+  Dashboard:
+    Value: !Sub 'https://${Gateway}.execute-api.${AWS::Region}.${AWS::URLSuffix}/'
